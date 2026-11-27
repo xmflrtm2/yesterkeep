@@ -407,7 +407,9 @@ function ratDie(K, o) {
 }
 // 쥐가 물어뜯는 것: 붙어 있는 쥐 수만큼 빨리 찬다 → 다 차면 하트 1, 붙어 있던 쥐는 흩어진다
 EXT.on('update', (dt, K) => {
-  const rats = t2Foes().filter(o => o.kind === 't2-rat' && o.alive && o.biting);
+  // 11/27: 지금 시대에서 실제로 붙어 있는 쥐만 센다. 쥐는 제 시대에서만 update가 돌아서, 물던 중에 어제로 가면
+  // biting이 true로 굳어 어제에서도·멀리서도 계속 하트가 깎였다(거미 여왕 방에서 직접 플레이로 찾음)
+  const rats = t2Foes().filter(o => o.kind === 't2-rat' && o.alive && o.biting && o.era === K.S.era && !(o.stun > 0) && pdist(o) < RAT.bite + 0.1);
   if (rats.length) {
     gnaw += dt * rats.length; gnawSnd -= dt;
     if (gnawSnd <= 0) { gnawSnd = 0.18; S2.squeak({ x: rats[0].x, z: rats[0].z }); }

@@ -166,4 +166,5 @@ def main():
     asyncio.run(run(sys.argv[1], names))
 
 
-main()
+if __name__ == "__main__":
+    main()

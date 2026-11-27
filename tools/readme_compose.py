@@ -75,4 +75,5 @@ def main():
         print(f, os.path.getsize(os.path.join(OUT, f)))
 
 
-main()
+if __name__ == "__main__":
+    main()
