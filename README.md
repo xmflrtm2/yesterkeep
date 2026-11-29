@@ -5,7 +5,7 @@
 <h1 align="center">Yesterkeep <sub>어제의 성채</sub></h1>
 
 <p align="center">
-  A stealth dagger game about one key.<br>
+  A stealth dagger roguelike about one key.<br>
   <b>GitHub Game Off 2026</b> · theme <b>SHIFT</b> · plays in the browser · three.js
 </p>
 
@@ -29,7 +29,25 @@ so you can hold a gate open, stop arrows mid-air, or slip behind a guard and str
 Stone golems exist only today. Stab one from the front and it bounces off the shield, then the hammer comes down.
 Shift to yesterday, where the golem freezes, get behind it, and shift back.
 
-**Score** = seconds spent in yesterday. Fewer seconds, fewer alarms, more stars.
+## The descent
+
+| Choose your path | Keep one relic |
+|---|---|
+| ![Floor 1 map with branching paths: battles, puzzles, treasure, shop, campfire and the gatekeeper at the top](store/shots/03-map.jpg) | ![Choosing one of three relics](store/shots/04-relic.jpg) |
+| **The Twin Wardens** | **The Warden** |
+| ![The Twin Wardens, seen from behind one frozen brother](store/shots/02-twins.jpg) | ![The Warden](store/shots/05-warden.jpg) |
+
+- **Tutorial or run.** A first visit offers a 13-room tutorial that teaches every rule, or you can start a run right away.
+- **Three floors, then the Warden.** Each floor is a branching map of fights, puzzles, elites, treasure, shops and campfires,
+  and ends with a gatekeeper. Rooms are stitched together from hand-built pieces.
+- **Yesterday costs sand.** The hourglass holds about 16 seconds of yesterday. It drains while you are there and refills when you
+  take down enemies, pick up hourglass shards and clear rooms. Run dry and you are pulled back into today.
+- **Each enemy bends one rule of time.** 13 enemy types (guards, golems, time hounds, shieldbearers, crossbows, mages, mimics,
+  echoes, wraiths…), two gatekeepers and five elite prefixes.
+- **Puzzles span both eras.** Seeds grow into bridges, sluices swap the water, mirrors bend today's moonlight, clockwork doors
+  unwind only while you are in today.
+- **38 relics and blessings, 6 curses.** Memories carried back from a run unlock new ones.
+- **The run is saved.** Close the tab and continue later.
 
 Built with plain JavaScript and [three.js](https://threejs.org/). No build step, no framework.
 
@@ -37,12 +55,15 @@ Built with plain JavaScript and [three.js](https://threejs.org/). No build step,
 
 | Key | Action |
 |---|---|
-| WASD | Move |
-| J / Click | Stab |
-| Space | Roll |
+| WASD / Arrow keys | Move |
+| J / F / Click | Stab |
+| Space / K | Roll |
 | Shift / L | Shift era (yesterday ↔ today) |
 | E | Interact |
+| Q | Throw (when you carry daggers or bolts) |
+| Tab / I | Your relics |
 | R | Restart room |
+| Esc / P | Pause |
 
 ## Running locally
 
@@ -80,7 +101,7 @@ py -I tools/release_check.py build/itch/web
 ```
 
 `build_itch.py` copies the playable files (no bundler, no build step) to `build/itch/web/` and zips them with `index.html` at the root.
-`release_check.py` opens that folder in headless Chrome with an English browser, plays every room to the end with
+`release_check.py` opens that folder in headless Chrome with an English browser, plays every tutorial room to the end with
 `src/dev/clear-all.js` (real key input, no teleporting), and reports console errors, missing files, file-name case
 mismatches, missing translations, download sizes and unused assets. It needs Python with `websockets` and Chrome.
 
@@ -96,7 +117,7 @@ or undone (`--restore`). `py -I tools/quality_shots.py <dir>` renders the same s
 | Path | Contents |
 |---|---|
 | `index.html` | Page, HUD, import map |
-| `src/` | Game code (`main.js`, `rooms.js`, `hero.js`, `golem.js`, `eramat.js`); `src/dev/` holds dev-only test tools |
+| `src/` | Game code (`main.js`, `rooms.js`, `hero.js`, `golem.js`, `eramat.js`); `src/ext/` holds the roguelike (runs, foes, puzzles, items, UI); `src/dev/` holds dev-only test tools |
 | `lang/` | UI translations (Korean is the source text) |
 | `vendor/` | three.js (MIT, see `vendor/three-LICENSE.txt`) |
 | `tools/` | Asset preparation, screenshot, build and release-check scripts |
