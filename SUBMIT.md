@@ -3,6 +3,17 @@
 > **2차 점검 2026-11-27** (Claude, 예약 실행 `yesterkeep-submit-prep-1127-2`). 맨 위 이 장이 지금 상태다. 아래 0~4장은 11/12 1차 점검·11/15 문구 기록(지난 기록).
 > 잼에 내는 것은 **로그라이크판**(13방 튜토리얼 + 3층 + 성채지기 런), 예비판은 태그 `jam-safe-1113`.
 
+## ✅ 제출 완료 (2026-12-01 13:16 KST)
+
+개발자님이 "제출좀 해줘"라고 해서 Claude가 개발자님 Chrome(이 PC)에서 눌렀다.
+
+- **itch 페이지 Public**: https://xmflrtm2.itch.io/yesterkeep (로그인 없이 200, 11/27 14:43에 올린 zip 그대로, 업로드 20862899)
+- **잼 제출**: https://itch.io/jam/game-off-2026/rate/5456952 (마감 17시간 20분 전, 로그인 없이 200)
+- 폼 값: Project Yesterkeep · 저장소 https://github.com/xmflrtm2/yesterkeep · 2-2 설명(유물 29·축복 9·저주 6) + "The UI icons are drawn in code written with Claude." · AI usage 6칸(Code · Art · Music · Writing · Game design · Testing) · Extent "A lot - AI played a major role"
+- 공개 전 확인: itch CDN 빌드를 실제로 켜서 메뉴 → 튜토리얼 첫 방 → 시대 전환(L) → Esc 일시정지. 런은 다시 하지 않음(코드가 11/27과 같음).
+- 공개 목록(entries.json)은 캐시라 바로 뜨지 않는다.
+- 투표 기간(12/2 06:37 ~ 2027-01-01)에는 치명적 버그만 고치고 메모를 남긴다. 잼 폼 글은 "Edit this submission"으로 마감 전까지 고칠 수 있다.
+
 ## 재확인 (2026-11-29 16시, 늦게 실행된 예약 `yesterkeep-submit-prep-1127`)
 
 - **아직 제출 전**: 잼 공개 출품 목록 390개에 Yesterkeep 없음, https://xmflrtm2.itch.io/yesterkeep 는 로그인 없이 404(비공개). 저장소는 공개(200), main = origin/main.
