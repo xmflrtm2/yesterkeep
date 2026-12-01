@@ -296,7 +296,7 @@ A top-down stealth dagger roguelike where one key shifts the whole keep between 
 The era you leave freezes: guards hang in place as red ghosts, arrows stop in midair, and you walk around behind
 them before shifting back to strike. An optional 13-room tutorial teaches the rules; every run descends three floors
 on a branching map, through rooms stitched from hand-built pieces. Enemies each bend one rule of time, puzzles
-make yesterday's actions build today, and 38 relics and 6 curses change how you play. Two gatekeepers and
+make yesterday's actions build today, and 29 relics, 9 blessings and 6 curses change how you play. Two gatekeepers and
 the Warden wait below. Time spent in yesterday is sand, and it runs out.
 Plays in the browser, keyboard required.
 
