@@ -18,3 +18,7 @@ desktop.ini
 .DS_Store
 *.tmp
 *.bak
+
+# Promo videos (big; made by tools/promo_rec.py + promo_edit.py, uploaded separately)
+store/promo/*.mp4
+devlog/clips/
