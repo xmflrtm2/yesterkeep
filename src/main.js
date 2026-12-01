@@ -2022,7 +2022,7 @@ function updateGuardsView() {
     g.mark.scale.setScalar(g.state === 'alert' ? 0.8 : 0.4 + g.sus * 0.4);
   }
   // 경비 수 표시
-  const all = enemies();
+  const all = enemies().filter(g => !g.optional); // 출구를 막는 적만 센다 (여왕 방이 '10 / 11'인데 문이 열려 있었다 — 12/1)
   if (all.length && !bosses.length) { hud.obj.style.display = 'block'; hud.obj.textContent = $t('적 {0} / {1}', all.filter(g => !g.alive).length, all.length); }
   else hud.obj.style.display = 'none';
 }

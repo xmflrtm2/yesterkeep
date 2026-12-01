@@ -34,7 +34,7 @@ const CSS = `
   display: flex; align-items: center; justify-content: center; color: #ffffffaa;
   border: 2px solid color-mix(in srgb, currentColor 55%, #000); background: radial-gradient(circle at 50% 32%, color-mix(in srgb, currentColor 24%, #24211c) 0%, #0d0c0a 76%);
   box-shadow: 0 0 0 2px #000c, inset 0 2px 0 #ffffff1c, inset 0 0 10px #000d; transition: transform .12s; }
-#ext .t1-node .yi { width: 38px; height: 38px; filter: drop-shadow(0 2px 2px #000c); }
+#ext .t1-node .yi { position: static; width: 38px; height: 38px; filter: drop-shadow(0 2px 2px #000c); }
 #ext .t1-node.done { filter: grayscale(.55) brightness(.62); }
 #ext .t1-node.done::after { content: ''; position: absolute; right: -6px; bottom: -5px; width: 20px; height: 20px; background: ${iconUrl('check')} center / contain no-repeat; filter: drop-shadow(0 1px 1px #000); }
 #ext .t1-node.here { filter: none; border-color: #fff; box-shadow: 0 0 0 2px #000c, 0 0 0 4px #ffffff55, inset 0 0 10px #000d; }
@@ -46,7 +46,7 @@ const CSS = `
 #ext .t1-node.far { opacity: .62; filter: grayscale(.3); }
 @keyframes t1pulse { 50% { box-shadow: 0 0 0 2px #000c, 0 0 16px currentColor, inset 0 0 10px #000d; } }
 #ext .t1-info { min-height: 44px; font-size: 15px; } #ext .t1-info .t1-rname { opacity: 0.8; font-size: 14px; } #ext .t1-info .t1-opt { opacity: 0.65; } #ext .t1-info .t1-rule { display: inline-block; }
-#ext .t1-info b { font-size: 18px; display: inline-flex; align-items: center; gap: 6px; } #ext .t1-info b .yi { width: 24px; height: 24px; }
+#ext .t1-info b { font-size: 18px; display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; } #ext .t1-info .t1-rname { vertical-align: middle; } #ext .t1-info b .yi { width: 24px; height: 24px; }
 #ext .t1-bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; font-size: 15px; font-weight: 700; }
 #ext .t1-bar span { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px 2px 6px; border-radius: 4px; background: #0008; box-shadow: inset 0 0 0 1px var(--pn-edge-dk); }
 #ext .t1-bar .yi { width: 19px; height: 19px; }

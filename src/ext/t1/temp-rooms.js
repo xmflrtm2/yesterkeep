@@ -4,7 +4,7 @@ export const FLOOR_NAME = [null, N('1층 · 무너진 바깥 회랑'), N('2층 �
 
 export function landingRoom(floor, opts = {}) {
   return {
-    id: `run-landing-${floor}`, name: FLOOR_NAME[floor] || N('계단참'), label: opts.label || N('계단참'),
+    id: `run-landing-${floor}`, name: FLOOR_NAME[floor] || N('계단참'), label: $t(opts.label || N('계단참')), // label은 main.js가 그대로 찍는다 → 여기서 번역 (영어 화면에 '계단참'이 나왔다 — 12/1 통판 플레이)
     hint: opts.hint || (floor === 1 ? N('왼쪽 위 모래 = 어제에 머물 수 있는 시간. 어제에 있으면 줄고, 다 떨어지면 오늘로 끌려와요') : N('출구로 가면 이 층의 지도가 열려요')),
     startEra: 'now',
     past: ['###########', '####...####', '####.>.####', '#.*.....*.#', '#....@....#', '#.........#', '###########'],

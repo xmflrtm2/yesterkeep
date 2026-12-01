@@ -13,7 +13,8 @@ export const UNLOCKS = [
 export function loadMeta() {
   let m = {};
   try { m = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { m = {}; }
-  return { memory: m.memory | 0, unlocked: Array.isArray(m.unlocked) ? m.unlocked : [], runs: m.runs | 0, wins: m.wins | 0, best: m.best | 0, total: m.total | 0 };
+  return { ...m, memory: m.memory | 0, // 모르는 필드(T1의 bestFloor)는 그대로 둔다 — 빠뜨려서 서고에서 해금하면 메뉴의 '가장 깊이'가 0층이 됐다 (12/1)
+    unlocked: Array.isArray(m.unlocked) ? m.unlocked : [], runs: m.runs | 0, wins: m.wins | 0, best: m.best | 0, total: m.total | 0 };
 }
 export function saveMeta(m) { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) { /* 이번 판만 */ } }
 // 한 런이 끝나면: 지난 방 1 + 층 3 + 이기면 10 + 남은 금화 4개마다 1

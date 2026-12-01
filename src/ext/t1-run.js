@@ -137,7 +137,10 @@ function genRecipe(type, rng, floor, row = 0) {
     }
   }
   const wantA = type === 'puzzle' ? ['puzzle'] : ['combat', 'elite'];
-  const { pool, w } = pickPool(lib, wantA, tier, st.used, strong ? 'elite' : type === 'puzzle' ? 'puzzle' : 'combat', floor);
+  let { pool, w } = pickPool(lib, wantA, tier, st.used, strong ? 'elite' : type === 'puzzle' ? 'puzzle' : 'combat', floor);
+  // 정예·문지기 칸은 꼭 싸워야 하는 적이 있는 조각만 — 12/1 통판 플레이에서 3층 문지기가 '석궁 아래의 태엽'(적은 선택 1명뿐인 퍼즐)으로 나와 싸움 없이 성채지기 앞까지 갔다.
+  // 문지기는 퍼즐 조각을 빼고 적 둘 이상 (재 보니 3층 문지기 150판 중 17판이 적 0~1명이었다)
+  if (strong) { const p2 = pool.filter(c => needFoes(c) >= (type === 'guard' ? 2 : 1) && !(type === 'guard' && c.tags.includes('puzzle'))); if (p2.length) pool = p2; }
   if (!pool.length) return null;
   // 혼자 두면 생각할 거리가 없는 조각은 이어 붙일 수 있을 때만 (1층 첫 두 줄의 tier 1 포함)
   const cand = pool.filter(c => !(mustJoin(c, floor, row) && c.join === false));
@@ -225,6 +228,8 @@ function planNode(node, resume = false, quiet = false) {
 const NAME_GUARD = N('경비'), NAME_GOLEM = N('골렘');
 // 배치에 optional이 없어도 스스로 출구를 안 막는 적: 거미 알, required가 아닌 두 시대의 눈 (t2/bosses.js · t2/deep.js)
 const SELF_OPT = { 't2-egg': () => true, 't2-watcher': d => !d.required };
+// 출구를 막는 적의 수 (조각의 경비·골렘·선택이 아닌 적)
+const needFoes = c => (c.guards || []).length + (c.golems || []).length + (c.foes || []).filter(d => !(d.optional || (SELF_OPT[d.kind] && SELF_OPT[d.kind](d)))).length;
 const PREV = new Map();
 function previewNode(node) {
   if (!st || !['combat', 'elite', 'puzzle', 'guard'].includes(node.type) || ROOMTYPES[node.type] || TEMP[node.type]) return null;

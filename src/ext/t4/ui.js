@@ -208,7 +208,8 @@ export function panel({ title, sub = '', cards, grid = false, foot = '', onCance
       + `${extra}${foot ? `<div class="ft">${foot}</div>` : ''}</div>`;
     for (const b of ov.querySelectorAll('.cd')) {
       const k = +b.dataset.k;
-      b.addEventListener('pointerenter', () => { if (P.sel !== k && !P.cards[k].disabled) { P.sel = k; mark(); } });
+      // 마우스를 정말 움직였을 때만 (t1/ui.js와 같은 까닭: 창이 가만히 있는 커서 밑에 뜨거나 다시 그려지면 그 카드가 골라져, 서고에서 Enter를 한 번 더 누르면 엉뚱한 해금을 샀다 — 12/1)
+      b.addEventListener('pointermove', e => { if (!(e.movementX || e.movementY)) return; if (P.sel !== k && !P.cards[k].disabled) { P.sel = k; mark(); } });
       b.addEventListener('click', e => { e.stopPropagation(); P.sel = k; mark(); pick(); });
     }
   };
@@ -235,7 +236,7 @@ export function panel({ title, sub = '', cards, grid = false, foot = '', onCance
     if (!quiet && T4.K) T4.K.freeze(false);
     showHud();
   };
-  P.redraw = cardsNew => { if (cardsNew) P.cards = cardsNew; P.sel = Math.min(P.sel, P.cards.length - 1); if (P.cards[P.sel] && P.cards[P.sel].disabled) P.move(1); draw(); };
+  P.redraw = cardsNew => { P.t0 = performance.now(); /* 산 뒤 0.3초는 Enter를 안 먹음 — 두 번 눌러 다음 칸까지 사지 않게 */ if (cardsNew) P.cards = cardsNew; P.sel = Math.min(P.sel, P.cards.length - 1); if (P.cards[P.sel] && P.cards[P.sel].disabled) P.move(1); draw(); };
   cur = P;
   draw(); ov.classList.add('on'); hideTip(); showNear(null);
   if (T4.K) T4.K.freeze(true);

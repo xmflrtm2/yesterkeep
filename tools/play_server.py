@@ -7,6 +7,7 @@
     curl "http://127.0.0.1:8150/hold?codes=KeyD,KeyW&ms=800"   여러 키를 함께 누르고 있다가 뗌 (기다렸다 답함)
     curl "http://127.0.0.1:8150/key?code=ShiftLeft"     한 번 누름 (J·Space·E·R·M·ShiftLeft …)
     curl "http://127.0.0.1:8150/click?x=480&y=300"
+    curl "http://127.0.0.1:8150/move?x=480&y=300"        마우스만 옮김 (올려놓기)
     curl "http://127.0.0.1:8150/wait?ms=500"
     curl "http://127.0.0.1:8150/shot?name=01-bridge"     화면 → <저장 폴더>/01-bridge.jpg
     curl "http://127.0.0.1:8150/state"                   방·시대·칸·하트·적·보스·이펙트 수
@@ -130,6 +131,8 @@ class Play:
             for t in ('mousePressed', 'mouseReleased'):
                 await self.c.call('Input.dispatchMouseEvent', type=t, x=x, y=y, button='left', clickCount=1)
             return {'ok': True}
+        if path == '/move':  # 마우스만 움직인다 (올려놓기 시험)
+            await self.c.call('Input.dispatchMouseEvent', type='mouseMoved', x=float(g('x')), y=float(g('y'))); return {'ok': True}
         if path == '/wait':
             await asyncio.sleep(int(g('ms', '500')) / 1000); return {'ok': True}
         if path == '/shot':
