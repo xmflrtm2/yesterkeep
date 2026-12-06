@@ -57,7 +57,7 @@ Play free in your browser: https://xmflrtm2.itch.io/yesterkeep
 Game Off 2026 entry: https://itch.io/jam/game-off-2026/rate/5456952
 Source: https://github.com/xmflrtm2/yesterkeep
 
-Made with three.js and the help of Claude (AI). All sounds and music are synthesized in code.
+Made with three.js. All sounds and music are synthesized in code.
 
 #gamedev #indiegame #roguelike #GitHubGameOff
 ```
