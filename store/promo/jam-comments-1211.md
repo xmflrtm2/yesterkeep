@@ -33,6 +33,6 @@
 > Thanks for playing Yesterkeep earlier, and congrats to the whole team!
 
 ## 게시
-- 아직 안 올림. Claude in Chrome가 연결돼 있지 않았고(12/11 두 번 확인), 앱 안 브라우저는 itch에 로그인돼 있지 않다.
+- **댓글 올림 (2026-12-11, 개발자님 "올려 줘")**: https://itch.io/post/18204681 — 위 문구 그대로, Chrome(이 PC)에서 xmflrtm2로. reCAPTCHA는 안 나옴. 로그인 없이 보이는 것 확인.
 - **별점은 지금 줄 수 없다.** 잼 규칙: 내 평가 대기열의 5개를 먼저 평가(또는 신고)해야 다른 작품에 별점을 줄 수 있다(12/11 확인, https://itch.io/jam/game-off-2026/unrated). 대기열: YOURZONE (#your own world) · Shift 'N Sing · Unstop · Rail Shift · ColorShift. 12/6의 5개는 댓글만 달았다.
 - 댓글은 계정만 있으면 바로 달 수 있다. Chrome(이 PC, 7d2f2082)에서 xmflrtm2로 로그인돼 있음 확인.
