@@ -56,3 +56,15 @@
 - 눈에 띈 것(댓글은 달지 않음): Shift 'N Sing은 점수가 0이 아니라 7에서 시작하고, 다시 하려면 페이지를 새로 열어야 하며, 마이크 허락을 누르기 전에 게임이 끝날 수 있다. Willowmere 페이지의 조작 설명에 "[fill in your keys...]" 같은 빈칸이 남아 있다.
 - 스크린샷: `store/promo/jam-1211-queue/`
 - 이 게임들에 댓글을 달려면 문구를 먼저 개발자님께 보여 드리고 허락받는다.
+
+## The Long Shift 팀(spartasoftstudios) 댓글에 답글 초안 (2026-12-11, 아직 안 올림)
+
+원 댓글 (우리 출품 페이지, 2026-12-06 18:52, https://itch.io/post/18159622):
+> wow, just wow! what an awesome interpretation of "SHIFT" i had a blast playing this demo, well done
+
+이 팀의 출품작: [The Long Shift](https://itch.io/jam/game-off-2026/rate/5457962) — 중세·산업·현대를 거치는 마을 경영 게임. 윈도 내려받기 전용이라 Claude는 해 보지 않았다. 그래서 답글에서 해 봤다고 하지 않는다.
+
+답글 초안 (영어):
+> Thank you so much! I'm really glad the past/present switch clicked for you. If you feel like going back in, the full run goes three floors down to the Warden at the bottom of the keep. Good luck with The Long Shift!
+
+뜻: 정말 고마워요! 과거/현재 전환이 잘 와닿았다니 기뻐요. 다시 들어가 보고 싶다면, 한 판은 세 층 아래 성채 맨 밑의 성채지기까지 이어져요. The Long Shift도 잘되길 바라요!
