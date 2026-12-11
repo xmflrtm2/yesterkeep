@@ -5,6 +5,9 @@ assets/fab/
 # Generated devlog video output (TTS audio, frames, mp4)
 devlog/out/
 
+# Developer's own voice recordings (recording booth) - kept local, never published
+devlog/voice/
+
 # Release builds (uploaded to itch.io separately)
 build/
 
