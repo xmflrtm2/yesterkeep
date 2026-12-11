@@ -57,7 +57,7 @@
 - 스크린샷: `store/promo/jam-1211-queue/`
 - 이 게임들에 댓글을 달려면 문구를 먼저 개발자님께 보여 드리고 허락받는다.
 
-## The Long Shift 팀(spartasoftstudios) 댓글에 답글 초안 (2026-12-11, 아직 안 올림)
+## The Long Shift 팀(spartasoftstudios) 댓글에 답글 (2026-12-11)
 
 원 댓글 (우리 출품 페이지, 2026-12-06 18:52, https://itch.io/post/18159622):
 > wow, just wow! what an awesome interpretation of "SHIFT" i had a blast playing this demo, well done
@@ -68,3 +68,5 @@
 > Thank you so much! I'm really glad the past/present switch clicked for you. If you feel like going back in, the full run goes three floors down to the Warden at the bottom of the keep. Good luck with The Long Shift!
 
 뜻: 정말 고마워요! 과거/현재 전환이 잘 와닿았다니 기뻐요. 다시 들어가 보고 싶다면, 한 판은 세 층 아래 성채 맨 밑의 성채지기까지 이어져요. The Long Shift도 잘되길 바라요!
+
+- **답글 올림 (2026-12-11, 개발자님 "올려 줘")**: https://itch.io/post/18205130 — 위 초안 그대로, 원 댓글(18159622)의 답글로. Chrome(이 PC)에서 xmflrtm2로. reCAPTCHA는 안 나옴. 로그인 없이 보이는 것 확인.
