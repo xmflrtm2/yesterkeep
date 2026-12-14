@@ -11,11 +11,11 @@ bgmVolume: 0.14
 playKo: 브라우저에서 무료로 플레이
 playEn: Play free in your browser
 source: ep02
-desc: 어제의 성채 제작기에서 한 장면. 전체 영상: 어제의 성채 제작기 #2 · "이건 그냥 튜토리얼인데?" 로그라이크로
+desc: Shift 키 하나로 성 전체가 어제(황금기)와 오늘(폐허)을 오가는 잠입 로그라이크, 어제의 성채의 실제 플레이 화면이에요.
 links: 플레이(무료) https://xmflrtm2.itch.io/yesterkeep / 출품 https://itch.io/jam/game-off-2026/rate/5456952 / 소스 https://github.com/xmflrtm2/yesterkeep
 tags: 인디게임, 게임개발, 데브로그, devlog, Game Off 2026, 로그라이크, three.js, 웹게임, 시간여행, 잠입게임, shorts
 title_en: A boss that follows you through time · Yesterkeep
-desc_en: A scene from Yesterkeep Devlog #2. Yesterkeep is a stealth roguelike where one Shift key swaps the whole keep between yesterday (its golden age) and today (a ruin). The Warden follows your shift at once, but loses track of time the moment he attacks. The first version fell to Shift-mashing in 15 seconds, so I rebuilt him with a lazy button-mashing bot as the test. Full video: Yesterkeep Devlog #2 · "This is just the tutorial?" Becoming a roguelike
+desc_en: Real gameplay from Yesterkeep. Yesterkeep is a stealth roguelike where one Shift key swaps the whole keep between yesterday (its golden age) and today (a ruin). The Warden follows your shift at once, but loses track of time the moment he attacks. The first version fell to Shift-mashing in 15 seconds, so I rebuilt him with a lazy button-mashing bot as the test.
 links_en: Play free: https://xmflrtm2.itch.io/yesterkeep / Game Off 2026 entry: https://itch.io/jam/game-off-2026/rate/5456952 / Source: https://github.com/xmflrtm2/yesterkeep
 ---
 <!-- 플레이 영상판 (2026-12-15). 화면은 tools/shorts_rec.py 녹화 -->

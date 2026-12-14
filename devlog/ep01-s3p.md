@@ -11,11 +11,11 @@ bgm: devlog/clips/s3p-music.wav
 bgmVolume: 0.14
 playKo: 브라우저에서 무료로 플레이
 playEn: Play free in your browser
-desc: Shift 키 하나로 성 전체가 어제(황금기)와 오늘(폐허)을 오가는 잠입 로그라이크, 어제의 성채 제작기 #1에서 한 장면이에요. 전체 영상: 어제의 성채 제작기 #1 · 시간 퍼즐이 하룻밤 만에 암살 게임이 되기까지
+desc: Shift 키 하나로 성 전체가 어제(황금기)와 오늘(폐허)을 오가는 잠입 로그라이크, 어제의 성채의 실제 플레이 화면이에요.
 links: 플레이(무료) https://xmflrtm2.itch.io/yesterkeep / 출품 https://itch.io/jam/game-off-2026/rate/5456952 / 소스 https://github.com/xmflrtm2/yesterkeep
 tags: 인디게임, 게임개발, 데브로그, devlog, Game Off 2026, three.js, 웹게임, 시간여행, 잠입게임, shorts
 title_en: I switched genres overnight · Yesterkeep
-desc_en: A scene from Yesterkeep Devlog #1. Yesterkeep is a stealth roguelike where one Shift key swaps the whole keep between yesterday (its golden age) and today (a ruin). Guards only exist yesterday; from today they are frozen ghosts you can sneak behind. Full video: Yesterkeep Devlog #1 · From time puzzle to assassin game overnight
+desc_en: Real gameplay from Yesterkeep. Yesterkeep is a stealth roguelike where one Shift key swaps the whole keep between yesterday (its golden age) and today (a ruin). Guards only exist yesterday; from today they are frozen ghosts you can sneak behind.
 links_en: Play free: https://xmflrtm2.itch.io/yesterkeep / Game Off 2026 entry: https://itch.io/jam/game-off-2026/rate/5456952 / Source: https://github.com/xmflrtm2/yesterkeep
 ---
 
