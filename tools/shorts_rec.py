@@ -195,7 +195,279 @@ async def take_ambush(r, shift_at=9.0, stab_at=19.4, end_at=25.0):
     await r.stop()
 
 
-SCENES = {'ambush': take_ambush, 'outpost': take_outpost, 'b2b': take_b2b, 'probe': probe, 'rooms': rooms, 'roomprobe': roomprobe, 'take1': take1}
+# ───────── 함정 방: 출시 점검 풀이(src/dev/clear-all.js)를 그대로 녹화 ─────────
+# 1) 화면 없이 풀이를 한 번 돌리며 입력(키 이벤트·방 불러오기)을 1/60초 틱 번호와 함께 적는다.
+# 2) 페이지를 새로 열어 같은 입력을 틱마다 다시 넣으며 2틱(1/30초)마다 찍는다.
+# 함정 방의 게임 논리에는 난수가 없어서(난수는 불꽃·먼지 같은 그림뿐) 두 번 돌려도 같은 판이 나온다.
+SOLVE_JS = r"""(async (id, cam, lead) => {
+  const Y = window.__yk;
+  const C = (await import('/src/dev/clear-all.js?' + Date.now())).default; await C.ready();
+  const log = []; let tick = 0;
+  const step0 = Y.step, room0 = Y.room, de = window.dispatchEvent;
+  Y.step = function (sec = 0.1, dt = 1 / 60) { const n = Math.max(1, Math.round(sec / dt)); if (Math.abs(dt - 1 / 60) > 1e-9) log.push([tick, 'dt', dt]);
+    for (let k = 0; k < n; k++) { step0.call(Y, dt, dt); tick++; } return Y.state(); };
+  Y.room = function (n) { log.push([tick, 'room', n]); const r = room0.call(Y, n); if (cam) Y.cam(...cam); if (lead) Y.step(lead); return r; };
+  window.dispatchEvent = function (e) { if (e instanceof KeyboardEvent) log.push([tick, e.type, e.code, e.key]); return de.call(window, e); };
+  let res, tries = 0;
+  try { for (; tries < 8; tries++) { log.length = 0; tick = 0; res = C.one(id); if (res.cleared && !res.hurts) break; } }
+  finally { Y.step = step0; Y.room = room0; window.dispatchEvent = de; }
+  return JSON.stringify({ res, log, ticks: tick, tries: tries + 1 });
+})(%s, %s, %s)"""
+
+REPLAY_JS = r"""((L, cam) => {
+  window.__rp = { log: L, i: 0, tick: 0, dt: 1 / 60, cam };
+  window.__rpStep = n => {
+    const R = window.__rp, Y = window.__yk;
+    for (let k = 0; k < n; k++) {
+      while (R.i < R.log.length && R.log[R.i][0] <= R.tick) {
+        const e = R.log[R.i++];
+        if (e[1] === 'room') { Y.room(e[2]); Y.S.hearts = 5; if (R.cam) Y.cam(...R.cam); }
+        else if (e[1] === 'dt') R.dt = e[2];
+        else dispatchEvent(new KeyboardEvent(e[1], { code: e[2], key: e[3], bubbles: true }));
+      }
+      window.__simT += R.dt; Y.step(R.dt, R.dt); R.tick++;
+    }
+    return R.tick;
+  };
+  return 1;
+})(%s, %s)"""
+
+
+async def open_plain(r):
+    """방 하나만 여는 화면(로그라이크 판으로 들어가지 않음)"""
+    await r.js('1')
+    await r.c.call('Page.navigate', url=r.url)
+    for _ in range(300):
+        await asyncio.sleep(0.2)
+        try:
+            if await r.js('!!(window.__yk && __yk.ready())'): break
+        except Exception: pass
+    await asyncio.sleep(1.5)
+    await r.js("(() => { const s = document.createElement('style'); s.textContent = '#help,#hint,#roomTitle,#toast,#prompt{display:none!important}'; document.head.appendChild(s); return 1; })()")
+    await r.c.call('Input.dispatchMouseEvent', type='mousePressed', x=W // 2, y=30, button='left', clickCount=1)
+    await r.c.call('Input.dispatchMouseEvent', type='mouseReleased', x=W // 2, y=30, button='left', clickCount=1)
+    # 시작 메뉴: '튜토리얼 하기'(또는 처음이면 '튜토리얼부터')를 눌러 닫는다. 안 닫으면 풀이의 WASD가 메뉴를 움직인다
+    await r.js("(() => { const b = document.querySelector('[data-k=tut], [data-k=tutHere]'); if (b) b.click(); return !!b; })()")
+    await asyncio.sleep(1.0)
+    await r.js('__yk.pause(true); 1')
+    print('menu left', await r.js("[...document.querySelectorAll('.t1-btn')].filter(b => b.offsetParent).length"), flush=True)
+    for _ in range(90):
+        if await r.js("!!(__yk.ext.K.CHAR.guard && __yk.ext.K.CHAR.golem && __yk.golemModel())"): break
+        await asyncio.sleep(0.3)
+
+
+async def solvetest(r):
+    for cam in (None, [13, 58, 46]):
+        await open_plain(r)
+        res = await r.js("""(async cam => { const C = (await import('/src/dev/clear-all.js?' + Date.now())).default; await C.ready();
+          const Y = __yk, room0 = Y.room; if (cam) Y.room = function (n) { const x = room0.call(Y, n); Y.cam(...cam); return x; };
+          for (const id of ['arrows', 'blades']) { Y.room(id); Y.step(0.2); await new Promise(r => setTimeout(r, 800)); Y.step(0.2); }
+          const out = ['arrows', 'arrows'].map(id => { const o = C.one(id); const s = Y.state(); return [o.room, o.cleared, o.hurts, o.note, o.kills, s.cell, s.era, s.x, s.z, !!s.trans, !!s.ended, s.doorOpen, Y.golems().length, s.guardsLeft]; }); Y.room = room0; return JSON.stringify(out); })(%s)""" % json.dumps(cam))
+        print('cam', cam, res, flush=True)
+
+
+async def solved(r, room, name, cam=(13, 58, 46), tail=1.0, lead=0):
+    """room을 의도한 풀이대로 깨는 장면. 틱 번호 표시(marks)는 shift/stab 시각."""
+    await open_plain(r)
+    out = json.loads(await r.js(SOLVE_JS % (json.dumps(room), json.dumps(list(cam)), json.dumps(lead))))
+    print(name, 'solve', out['res'], 'ticks', out['ticks'], 'events', len(out['log']), 'tries', out.get('tries'), flush=True)
+    await open_plain(r)
+    await r.js(REPLAY_JS % (json.dumps(out['log']), json.dumps(list(cam))))
+    await r.js('__rpStep(1); 1')   # 방 불러오기
+    await r.start(name)
+    log, li = out['log'], 0
+    total = out['ticks'] + int(tail * 60)
+    tick = 1
+    while tick < total:
+        while li < len(log) and log[li][0] <= tick:
+            e = log[li]; li += 1
+            if e[1] == 'keydown' and e[2] in ('ShiftLeft', 'KeyJ'): r.mark('%s@%d' % (e[2], len(r.marks)))
+        tick = await r.js('__rpStep(2)')
+        d = await r.c.call('Page.captureScreenshot', format='jpeg', quality=93)
+        d = d.get('result', d)
+        import base64
+        with open(os.path.join(r.dir, 'f%05d.jpg' % r.n), 'wb') as f: f.write(base64.b64decode(d['data']))
+        r.n += 1
+    print(name, 'state', await r.js('JSON.stringify([__yk.state().era, __yk.state().hearts, __yk.state().alarms, __yk.state().kills, !!__yk.state().trans, !!__yk.state().ended])'), flush=True)
+    await r.stop()
+
+
+async def take_blades(r): await solved(r, 'blades', 'blades', cam=(14, 60, 48), lead=3.2)
+async def take_arrows(r): await solved(r, 'arrows', 'arrows', cam=(13, 58, 46))
+async def take_raft(r): await solved(r, 'raft', 'raft', cam=(15, 60, 50))
+async def take_bars(r): await solved(r, 'bars', 'bars', cam=(14, 60, 48))
+
+
+async def take_warden(r):
+    """성채지기 세 번 떨어뜨리기 (promo_rec.warden을 세로로)"""
+    await P.warden(r)
+
+
+async def take_hound(r):
+    """시간 사냥개 + 뿌리 다리 (promo_rec.hound를 세로로)"""
+    await P.hound(r)
+
+
+async def toward_keys(s, tx, tz, tol=0.3):
+    w = set()
+    if tx - s[0] > tol: w.add('KeyD')
+    elif tx - s[0] < -tol: w.add('KeyA')
+    if tz - s[1] > tol: w.add('KeyS')
+    elif tz - s[1] < -tol: w.add('KeyW')
+    return w
+
+
+async def take_masher(r, end_at=14.0):
+    """게으른 연타: 성채지기 앞에서 Shift와 J만 마구 누른다 → 이제는 보스가 따라와 때린다(하트가 준다)"""
+    await r.open(W, H); await r.room("__yk.ext.run._dev.jump(3, 'boss', 'promo')")
+    # 금 간 심장(저주: 최대 하트 +2)을 든 판처럼 하트 7개로 → 연타 봇이 버티는 시간이 길어진다
+    await r.js("__yk.ext.stats.maxHearts=7; __yk.S.hearts=7; __yk.ext.run.setSand(16); __yk.tpw(17,17); __yk.cam(14.5); 1")
+    await r.goto(17, 15.4, 0.25)
+    await r.until("__yk.boss().state!=='dormant'", 60)
+    await r.fr(20)
+    await r.start('masher')
+    k = 0
+    while r.n < int(end_at * P.FPS):
+        if k % 9 == 0: await r.press('ShiftLeft'); r.mark('shift%d' % k)
+        if k % 9 == 5: await r.press('KeyJ')
+        s = await r.state()
+        b = json.loads(await r.js("JSON.stringify((b => b && b.x != null ? [b.x, b.z] : null)(__yk.boss()))"))
+        if b is None or s[3] <= 1: r.mark('stop'); break   # 보스가 사라지거나 하트가 1이면 거기서 멈춘다 (죽는 화면은 안 찍는다)
+        await r.hold(await toward_keys(s, b[0], b[1] + 2.2, 0.6) if k % 40 < 28 else set())
+        await r.fr(); k += 1
+    await r.hold(set())
+    print('masher', await r.state(), await r.js('JSON.stringify(__yk.boss())'), r.marks, flush=True)
+    await r.stop()
+
+
+async def take_hound2(r, end_at=16.0):
+    """사냥개 전체: 어제로 가서 씨앗 심기 → 오늘 뿌리 다리 → 사냥개가 건널 때 어제로 → 다리가 없어 떨어진다"""
+    await r.open(W, H); await r.room("__yk.ext.run._dev.jumpChunk('t3-m-houndroots', 1, 'promo')")
+    await r.js("window.H=()=>__yk.ext.K.extFoes.find(f=>f.kind==='t2-hound'); __yk.cam(%s); 1" % CAM)
+    await r.goto(5, 13, 0.4)
+    await r.js("H().x=27; H().z=9; H().yaw=-1.57; 1")
+    await r.start('hound2')
+    hold = "H().x=27; H().z=9; 1"
+    async def fr_hold(n):
+        for _ in range(n): await r.js(hold); await r.fr()
+    async def go_hold(x, z, tol):
+        for _ in range(200):
+            s = await r.state()
+            if abs(x - s[0]) < tol and abs(z - s[1]) < tol: break
+            await r.hold(await toward_keys(s, x, z, tol * .5)); await r.js(hold); await r.fr()
+        await r.hold(set())
+    await go_hold(9, 8, 0.35); await go_hold(9.6, 7, 0.2)
+    await r.press('ShiftLeft'); r.mark('shift-plant'); await fr_hold(12)
+    await r.press('KeyE'); r.mark('plant'); await fr_hold(10)
+    await r.press('ShiftLeft'); r.mark('shift-grow'); await fr_hold(20)
+    await go_hold(11.0, 9, 0.2)   # (12는 다리 위라 어제로 가면 떨어진다) 세로 화면은 옆이 좁다: 다리 바로 앞에 서야 건너오는 사냥개가 보인다
+    await r.js("__yk.cam(15, 60, 50); document.getElementById('prompt').style.visibility='hidden'; 1")
+    await fr_hold(15); r.mark('release')
+    await r.until("H().era==='now' && H().x < 14.9", 240); r.mark('shift')
+    await r.press('ShiftLeft'); await r.hold({'KeyA'})   # 바로 왼쪽으로 비켜서 따라온 사냥개에 물리지 않게
+    await r.until("!H().alive || H().fall", 60); r.mark('fall'); await r.fr(12); await r.hold(set())
+    while r.n < int(end_at * P.FPS): await r.fr()
+    print('hound2', await r.js('H() && H().alive'), await r.state(), flush=True)
+    await r.stop()
+
+
+async def take_hound3(r, end_at=9.0):
+    """사냥개가 칼을 피하고, 시대를 바꾸면 0.7초 뒤 같은 자리로 따라온다 (뿌리 다리를 건너와 앞에 선 사냥개)"""
+    await r.open(W, H); await r.room("__yk.ext.run._dev.jumpChunk('t3-m-houndroots', 1, 'promo')")
+    await r.js("window.H=()=>__yk.ext.K.extFoes.find(f=>f.kind==='t2-hound'); __yk.cam(%s); 1" % CAM)
+    await r.goto(5, 13, 0.4)
+    await r.js("H().x=27; H().z=9; H().yaw=-1.57; 1")
+    hold = "H().x=27; H().z=9; 1"
+    async def go_hold(x, z, tol):
+        for _ in range(200):
+            s = await r.state()
+            if abs(x - s[0]) < tol and abs(z - s[1]) < tol: break
+            await r.hold(await toward_keys(s, x, z, tol * .5)); await r.js(hold); await r.fr()
+        await r.hold(set())
+    await go_hold(9, 8, 0.35); await go_hold(9.6, 7, 0.2)
+    await r.press('ShiftLeft'); [await (r.js(hold)) for _ in range(1)]; await r.fr(12); await r.press('KeyE'); await r.fr(10); await r.press('ShiftLeft'); await r.fr(20)
+    await go_hold(8.0, 10.5, 0.25)
+    await r.js("document.getElementById('prompt').style.visibility='hidden'; 1")
+    await r.until("H().x < 22.5 || true", 1)
+    await r.start('hound3')
+    await r.until("Math.hypot(H().x - __yk.S.p.x, H().z - __yk.S.p.z) < 3.2", 300); r.mark('near')
+    await r.press('KeyJ'); r.mark('stab'); await r.fr(24)
+    await r.press('ShiftLeft'); r.mark('shift'); await r.hold({'KeyS'}); await r.fr(10); await r.hold(set())
+    await r.until("H().era==='past'", 60); r.mark('follow')
+    while r.n < int(end_at * P.FPS): await r.fr()
+    print('hound3', await r.js("JSON.stringify([H().alive, H().era, H().x, H().z])"), await r.state(), r.marks, flush=True)
+    await r.stop()
+
+
+async def take_sand2(r, end_at=12.0):
+    """모래: 어제로 가서 걷는 동안 모래가 줄고, 다 떨어지면 오늘로 끌려온다(뿌리 다리 방, 사냥개는 치운다)"""
+    await r.open(W, H); await r.room("__yk.ext.run._dev.jumpChunk('t3-m-houndroots', 1, 'promo')")
+    await r.js("for (const f of [...__yk.ext.K.extFoes]) { f.alive = false; if (f.mk) f.mk.visible = false; } __yk.cam(%s); __yk.ext.run.setSand(3.2); 1" % CAM)
+    await r.goto(5, 13, 0.4)
+    await r.start('sand2')
+    await r.fr(12)
+    await r.press('ShiftLeft'); r.mark('shift-past'); await r.fr(4)
+    pts = [(9, 8), (9.6, 6), (6, 6), (5, 11), (9, 12)]
+    k, seen_past = 0, False
+    while r.n < int(end_at * P.FPS):
+        s = await r.state()
+        if s[2] == 'past': seen_past = True
+        if s[2] == 'now' and seen_past and 'pulled' not in r.marks: r.mark('pulled')
+        tx, tz = pts[k % len(pts)]
+        if abs(tx - s[0]) < 0.4 and abs(tz - s[1]) < 0.4: k += 1; continue
+        await r.hold(await toward_keys(s, tx, tz, 0.2)); await r.fr()
+    await r.stop()
+
+
+async def take_twins(r): await P.twins(r)
+async def take_queen(r): await P.queen(r)
+
+
+async def take_sand(r, end_at=14.0):
+    """모래: 어제에 머무는 동안 위쪽 모래가 줄고, 다 떨어지면 오늘로 끌려온다"""
+    await r.open(W, H); await r.room("__yk.ext.run._dev.jump(1, 'combat', 'promo')")
+    await r.js("for (const f of [...__yk.ext.K.extFoes]) { f.alive = false; if (f.mk) f.mk.visible = false; } __yk.guards().forEach((g, i) => 0); __yk.cam(%s); 1" % CAM)
+    await r.js("__yk.ext.run.setSand ? __yk.ext.run.setSand(4.2) : __yk.ext.run.addSand(-99); 1")
+    s0 = await r.state(); print('sand start', s0, await r.js("JSON.stringify(__yk.ext.run.R && __yk.ext.run.R())"), flush=True)
+    await r.fr(10)
+    await r.start('sand')
+    await r.fr(20)
+    await r.press('ShiftLeft'); r.mark('to-past'); await r.fr(6)
+    x, z = s0[0], s0[1]
+    pts = [(x + 4, z), (x + 4, z - 4), (x, z - 4), (x, z)]
+    k = 0
+    while r.n < int(end_at * P.FPS):
+        s = await r.state()
+        if s[2] == 'now' and 'pulled' not in r.marks: r.mark('pulled')
+        if 'pulled' in r.marks: await r.hold(set()); await r.fr(); continue
+        tx, tz = pts[k % len(pts)]
+        if abs(tx - s[0]) < 0.4 and abs(tz - s[1]) < 0.4: k += 1; continue
+        w = set()
+        if tx - s[0] > 0.2: w.add('KeyD')
+        elif tx - s[0] < -0.2: w.add('KeyA')
+        if tz - s[1] > 0.2: w.add('KeyS')
+        elif tz - s[1] < -0.2: w.add('KeyW')
+        await r.hold(w); await r.fr()
+    await r.stop()
+
+
+async def take_map(r):
+    """매번 달라지는 층 지도: 지도 열기 → 갈래 고르기(화살표) 몇 번"""
+    await r.open(W, H); await r.room("__yk.ext.run._dev.jump(2, 'combat', '213171')")
+    await r.js('__yk.cam(%s); 1' % CAM)
+    await r.start('map')
+    await r.fr(15)
+    await r.js('__yk.ext.run._dev.openMap(); 1'); r.mark('map')
+    await r.fr(30)
+    for _ in range(4):
+        await r.press('ArrowRight'); await r.fr(22)
+    await r.press('ArrowLeft'); await r.fr(30)
+    await r.stop()
+
+
+SCENES = {'ambush': take_ambush, 'outpost': take_outpost, 'b2b': take_b2b, 'probe': probe, 'rooms': rooms, 'roomprobe': roomprobe, 'take1': take1,
+          'blades': take_blades, 'arrows': take_arrows, 'raft': take_raft, 'bars': take_bars, 'warden': take_warden, 'hound': take_hound,
+          'solvetest': solvetest, 'twins': take_twins, 'queen': take_queen, 'masher': take_masher, 'hound2': take_hound2, 'hound3': take_hound3, 'sand2': take_sand2, 'sand': take_sand, 'map': take_map}
 
 
 async def main(out, names):

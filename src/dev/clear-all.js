@@ -193,7 +193,7 @@ const SOLVE = {
     const gj = () => Y().golems()[0].cell[1];
     crossArrows(8, [2, 3, 4], gj());
     shiftTo('now'); P.react(); P.stab(); P.wait(0.6);
-    if (Y().golems()[0].alive) kill('golem', 0);
+    if (Y().golems()[0]?.alive) kill('golem', 0);
     shiftTo('now');
     crossArrows(12);
     shiftTo('now'); go(13, 2);
@@ -212,7 +212,7 @@ const SOLVE = {
     P.waitUntil(() => raft()[0] > 20.6, 15, 1 / 30);
     P.moveTo(21, 7, { exact: true, tol: 0.2, max: 2 });
     shiftTo('now'); shiftTo('past'); P.stab(); P.wait(0.6);
-    if (Y().guards()[0].alive) kill('guard', 0);
+    if (Y().guards()[0]?.alive) kill('guard', 0);
     exitAt(11, 1);
     return (boarded ? '' : 'did not board raft; ') + (shard ? 'shard on the raft' : 'raft shard missed');
   },
@@ -225,7 +225,7 @@ const SOLVE = {
     const gz = Y().golems()[0].z;
     shiftTo('past'); crossBlade(3, 7, Math.min(13.7, gz + 2.0));
     shiftTo('now'); P.react(); P.stab(); P.wait(0.6);
-    if (Y().golems()[0].alive) kill('golem', 0);
+    if (Y().golems()[0]?.alive) kill('golem', 0);
     shiftTo('now'); go(3, 5); P.moveCell(3, 5, { exact: true, tol: 0.15 });
     shiftTo('past'); crossBlade(3, 4, C2(3));
     const gateLeft = st().gateT;
