@@ -25,3 +25,6 @@ desktop.ini
 # Promo videos (big; made by tools/promo_rec.py + promo_edit.py, uploaded separately)
 store/promo/*.mp4
 devlog/clips/
+
+# Jam comment/rating drafts (personal notes; repo is public)
+store/promo/jam-comments-*.md
