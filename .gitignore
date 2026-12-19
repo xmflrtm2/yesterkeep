@@ -28,3 +28,6 @@ devlog/clips/
 
 # Jam comment/rating drafts (personal notes; repo is public)
 store/promo/jam-comments-*.md
+
+# Screenshots of other entrants' games taken while rating (not ours to publish)
+store/promo/jam-1220-play/
