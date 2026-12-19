@@ -465,9 +465,66 @@ async def take_map(r):
     await r.stop()
 
 
+# ───────── 12/20 ep01-s1p (12/14 정지 쇼츠를 플레이 영상으로) ─────────
+async def bridgeprobe(r):
+    await r.open(W, H)
+    for rid in ('bridge', 'bars'):
+        await r.room("__yk.room(%r)" % rid)
+        print(rid, await r.js("JSON.stringify({st: [__yk.state().x, __yk.state().z, __yk.state().era, __yk.state().cell]})"), flush=True)
+        for cam in ('13, 58, 46', '16, 60, 52', '18, 62, 56'):
+            for era in ('now', 'past'):
+                await r.js("__yk.era(%r); __yk.cam(%s); 1" % (era, cam)); await r.fr(4)
+                await snap(r, '%s-%s-%s' % (rid, era, cam.replace(', ', '_')))
+
+
+
+async def until_t(r, t):
+    while r.n < int(t * P.FPS): await r.fr()
+
+
+async def take_bridge(r, end_at=24.6):
+    """bridge(무너진 다리): 오늘(구덩이) → 5.0초 Shift 어제(다리, 발밑 고리) → 10.4초 오늘 → 14.9초 어제로 다리를 건너
+    → 19.3초 다 건넌 뒤 오늘(뒤가 다시 구덩이). 시각은 ep01-s1p 목소리 시간표(장면 1 = 0~14.45, 장면 2 = 14.45~23.65)에 맞춤."""
+    await r.open(W, H)
+    await r.room("__yk.room('bridge')")
+    await r.js("__yk.era('now'); __yk.tpw(9, 7); __yk.cam(18, 62, 56); document.querySelectorAll('#coins,#coin,.coins').forEach(e => e.style.display = 'none'); 1")
+    await r.fr(3)
+    await r.start('bridge'); r.mark('now')
+    await until_t(r, 1.5); await r.goto(12.4, 7, 0.25, 90); r.mark('edge')
+    await until_t(r, 5.0); await r.press('ShiftLeft'); r.mark('shift-past1')
+    await until_t(r, 10.4); await r.press('ShiftLeft'); r.mark('shift-now1')
+    await until_t(r, 14.9); await r.press('ShiftLeft'); r.mark('shift-past2')
+    await until_t(r, 15.3); await r.goto(21.0, 7, 0.25, 120); r.mark('crossed')
+    print('crossed at', round(r.n / P.FPS, 2), await r.state(), flush=True)
+    await until_t(r, 19.3); await r.press('ShiftLeft'); r.mark('shift-now2')
+    await until_t(r, end_at)
+    print('bridge', await r.state(), await r.js('JSON.stringify([__yk.state().era, __yk.state().hearts, __yk.state().cell, !!__yk.state().ended])'), flush=True)
+    await r.stop()
+
+
+async def take_bars2(r, end_at=16.5):
+    """bars(창살 감옥): 어제 창살 앞까지 → 2.4초 Shift 오늘 → 무너진 오른쪽 벽 틈(어제 벽은 유리 윤곽)으로 지나감
+    → 출구 앞 → 장면 4(10.06초~) 11.2초에 다시 어제로(창살이 돌아옴). ep01-s1p 장면 3 = 0~9.76, 장면 4 = 9.76~14.76."""
+    await r.open(W, H)
+    await r.room("__yk.room('bars')")
+    await r.js("__yk.era('past'); __yk.cam(16, 60, 52); document.querySelectorAll('#coins,#coin,.coins').forEach(e => e.style.display = 'none'); 1")
+    await r.fr(3)
+    await r.start('bars2'); r.mark('past')
+    await until_t(r, 0.6); await r.goto(13, 13.3, 0.25, 60); r.mark('at-bars')
+    await until_t(r, 2.4); await r.press('ShiftLeft'); r.mark('shift-now')
+    await until_t(r, 2.9); await r.goto(17, 13, 0.25, 60); await r.goto(17, 7.2, 0.25, 90); r.mark('through')
+    print('through at', round(r.n / P.FPS, 2), await r.state(), flush=True)
+    await until_t(r, 7.2); await r.goto(13.2, 7, 0.25, 60); r.mark('near-exit')
+    await until_t(r, 11.2); await r.press('ShiftLeft'); r.mark('shift-past')   # 끝 장면(해 보세요)은 어둡게 넘어가지 않게 출구로 안 가고 어제로
+    await until_t(r, 12.4); await r.goto(13, 7.6, 0.25, 40); r.mark('idle')
+    await until_t(r, end_at)
+    print('bars2', await r.state(), await r.js('JSON.stringify([__yk.state().era, __yk.state().hearts, __yk.state().cell, !!__yk.state().ended, !!__yk.state().trans])'), flush=True)
+    await r.stop()
+
+
 SCENES = {'ambush': take_ambush, 'outpost': take_outpost, 'b2b': take_b2b, 'probe': probe, 'rooms': rooms, 'roomprobe': roomprobe, 'take1': take1,
           'blades': take_blades, 'arrows': take_arrows, 'raft': take_raft, 'bars': take_bars, 'warden': take_warden, 'hound': take_hound,
-          'solvetest': solvetest, 'twins': take_twins, 'queen': take_queen, 'masher': take_masher, 'hound2': take_hound2, 'hound3': take_hound3, 'sand2': take_sand2, 'sand': take_sand, 'map': take_map}
+          'solvetest': solvetest, 'twins': take_twins, 'queen': take_queen, 'masher': take_masher, 'hound2': take_hound2, 'hound3': take_hound3, 'sand2': take_sand2, 'sand': take_sand, 'map': take_map, 'bridgeprobe': bridgeprobe, 'bridge': take_bridge, 'bars2': take_bars2}
 
 
 async def main(out, names):
